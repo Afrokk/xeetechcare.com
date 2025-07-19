@@ -2,12 +2,14 @@
 export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/tailwindcss', '@nuxt/content', '@nuxt/image'],
+
   components: [
     {
       path: '~/components',
       pathPrefix: false,
     },
   ],
+
   app: {
     head: {
       title: 'XEETECHCARE',
@@ -65,4 +67,6 @@ export default defineNuxtConfig({
       ],
     },
   },
+
+  compatibilityDate: '2025-07-19',
 });

@@ -30,7 +30,7 @@
           ></h2>
           <div v-if="member.id !== 1" class="space-y-2 pb-12">
             <SocialMediaLinks
-              :instagram-link="{ link: member.socialMediaLinks.insta, show: true }"
+              :instagram-link="{ show: false }"
               :email="{ link: member.socialMediaLinks.email, show: true }"
               :youtube-link="{ show: false }"
               :twitter-link="{ show: false }"
