@@ -53,7 +53,7 @@
                 <div
                   class="flex items-center text-3xl xsm:text-6xl lg:text-5xl xl:text-6xl/none text-center font-bold tracking-tighter text-orange-500"
                 >
-                  <CountUp :endVal="statStartVals[0]" :duration="1.5" />
+                  <ClientOnly><CountUp :endVal="statStartVals[0]" :duration="1.5" /></ClientOnly>
                   <span class="ml-1 text-zinc-200">+</span>
                 </div>
                 <p class="text-zinc-200 pt-2 xsm:text-xl mg:text-lg">Total Subscribers</p>
@@ -71,7 +71,7 @@
                 <div
                   class="flex items-center text-3xl xsm:text-6xl lg:text-5xl xl:text-6xl/none text-center font-bold tracking-tighter text-orange-500"
                 >
-                  <CountUp :endVal="statStartVals[1]" :duration="1.5" />
+                  <ClientOnly><CountUp :endVal="statStartVals[1]" :duration="1.5" /></ClientOnly>
                   <span class="ml-1 text-zinc-200">+</span>
                 </div>
                 <p class="text-zinc-200 pt-2 xsm:text-xl mg:text-lg">Total Followers</p>
@@ -89,7 +89,7 @@
                 <div
                   class="flex items-center text-3xl xsm:text-6xl lg:text-5xl xl:text-6xl/none text-center font-bold tracking-tighter text-orange-500"
                 >
-                  <CountUp :endVal="statStartVals[5]" :duration="2" />
+                  <ClientOnly><CountUp :endVal="statStartVals[5]" :duration="2" /></ClientOnly>
                   <span class="ml-1 text-zinc-200">+</span>
                 </div>
                 <p class="text-zinc-200 pt-2 xsm:text-xl mg:text-lg">
@@ -109,7 +109,7 @@
                 <div
                   class="flex items-center text-3xl xsm:text-6xl lg:text-5xl xl:text-6xl/none text-center font-bold tracking-tighter text-orange-500"
                 >
-                  <CountUp :endVal="statStartVals[3]" :duration="2" />
+                  <ClientOnly><CountUp :endVal="statStartVals[3]" :duration="2" /></ClientOnly>
                   <span class="ml-2">Million</span>
                   <span class="ml-1 text-zinc-200">+</span>
                 </div>
@@ -128,7 +128,7 @@
                 <div
                   class="flex items-center text-3xl xsm:text-6xl lg:text-5xl xl:text-6xl/none text-center font-bold tracking-tighter text-orange-500"
                 >
-                  <CountUp :endVal="statStartVals[4]" :duration="2" />
+                  <ClientOnly><CountUp :endVal="statStartVals[4]" :duration="2" /></ClientOnly>
                   <span class="ml-1 text-zinc-200">+</span>
                 </div>
                 <p class="text-zinc-200 pt-2 xsm:text-xl mg:text-lg">
@@ -148,7 +148,7 @@
                 <div
                   class="flex items-center text-3xl xsm:text-6xl lg:text-5xl xl:text-6xl/none text-center font-bold tracking-tighter text-orange-500"
                 >
-                  <CountUp :endVal="statStartVals[2]" :duration="1.5" />
+                  <ClientOnly><CountUp :endVal="statStartVals[2]" :duration="1.5" /></ClientOnly>
                   <span class="ml-1 text-zinc-200">+</span>
                 </div>
                 <p class="text-zinc-200 pt-2 xsm:text-xl mg:text-lg">Total Followers</p>

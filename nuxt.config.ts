@@ -9,7 +9,9 @@ export default defineNuxtConfig({
       crawlLinks: true,
     },
   },
-
+  build: {
+    transpile: ['vue-countup-v3'],
+  },
   components: [
     {
       path: '~/components',
