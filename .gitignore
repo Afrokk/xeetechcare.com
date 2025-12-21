@@ -11,6 +11,7 @@ logs
 
 # Misc
 .DS_Store
+.vscode
 
 # Local env files
 .env
@@ -18,3 +19,4 @@ logs
 .env.*
 !.env.example
 .vercel
+

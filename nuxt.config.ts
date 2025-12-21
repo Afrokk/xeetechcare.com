@@ -3,6 +3,13 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/tailwindcss', '@nuxt/content', '@nuxt/image'],
 
+  nitro: {
+    prerender: {
+      routes: ['/work', '/team', '/links'],
+      crawlLinks: true,
+    },
+  },
+
   components: [
     {
       path: '~/components',
