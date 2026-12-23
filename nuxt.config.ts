@@ -5,9 +5,12 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/work', '/team', '/links'],
+      routes: ['/work', '/team'],
       crawlLinks: true,
     },
+  },
+  routeRules: {
+    '/links': { redirect: { to: '/', statusCode: 301 } },
   },
   build: {
     transpile: ['vue-countup-v3'],
