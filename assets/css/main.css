@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: theme('colors.ground');
+    color: theme('colors.ink');
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: theme('colors.accent');
+    color: theme('colors.ground');
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  #app {
+    overflow-x: clip;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1760px;
+    margin-inline: auto;
+    padding-inline: theme('spacing.gutter');
+  }
+
+  .section {
+    padding-block: theme('spacing.section');
+  }
+
+  .display {
+    font-stretch: 62%;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .display-xl {
+    font-size: clamp(4.5rem, 17vw, 17rem);
+  }
+
+  .display-lg {
+    font-size: clamp(2.5rem, max(10.5vw, min(13.6vw, 3.5rem)), 10.5rem);
+  }
+
+  .display-md {
+    font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1.35vw, 1.375rem);
+    line-height: 1.5;
+    color: theme('colors.muted');
+    text-wrap: pretty;
+  }
+
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.5s theme('transitionTimingFunction.out');
+  }
+
+  .link:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  .arrive {
+    animation: arrive 1.2s 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Added around each word by useMotion. */
+.split-word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  vertical-align: top;
+}
+
+.split-word > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
