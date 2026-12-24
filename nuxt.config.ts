@@ -30,14 +30,6 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       title: 'XEETECHCARE',
       meta: [
-        {
-          name: 'keywords',
-          content: 'xeetechcare, xee, tech, xtc, youtube, tech news, reviews',
-        },
-        {
-          property: 'og:image',
-          content: 'https://xeetechcare.com/ogImage.jpg',
-        },
         { name: 'theme-color', content: '#111215' },
         { name: 'color-scheme', content: 'dark' },
       ],
