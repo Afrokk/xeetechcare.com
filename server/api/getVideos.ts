@@ -1,50 +1,58 @@
 import type { Video } from '@/types/video';
 
-const YOUTUBE_API_URL = 'https://www.googleapis.com/youtube/v3/playlistItems';
+const CHANNEL_ID = 'UCTqMx8l2TtdZ7_1A40qrFiQ';
+const COUNT = 5;
 
-/**
- * Fetches videos from YouTube API.
- * @returns A promise that resolves to an array of Video objects.
- * @throws An error if the API request fails or no videos are found.
- */
-async function fetchVideos(): Promise<Video[]> {
-  const params = new URLSearchParams({
-    part: 'snippet',
-    maxResults: '5',
-    playlistId: process.env.PLAYLIST_ID || 'default_value',
-    key: process.env.YOUTUBE_API_KEY || 'default_value',
+async function fromApi(key: string, playlistId: string): Promise<Video[]> {
+  const data = await $fetch<{
+    items: { snippet: { title: string; resourceId: { videoId: string } } }[];
+  }>('https://www.googleapis.com/youtube/v3/playlistItems', {
+    query: { part: 'snippet', maxResults: COUNT, playlistId, key },
   });
-
-  const response: Response = await fetch(`${YOUTUBE_API_URL}?${params}`);
-
-  if (!response.ok) {
-    throw new Error(`${response.status}`);
-  }
-
-  const data: { items: Video[] } = await response.json();
-
-  if (data.items.length === 0) {
-    throw new Error('No videos found.');
-  }
-
-  return data.items;
+  return data.items.map(({ snippet }) => ({
+    id: snippet.resourceId.videoId,
+    title: snippet.title,
+  }));
 }
 
-/**
- * Retrieves videos from cache if available and valid, otherwise fetches videos from the API.
- * Sets the response status code and content type headers accordingly.
- * @param event - The event object containing the request and response objects.
- */
+async function fromFeed(): Promise<Video[]> {
+  const xml = await $fetch<string>('https://www.youtube.com/feeds/videos.xml', {
+    query: { channel_id: CHANNEL_ID },
+    responseType: 'text',
+  });
+  const pick = (entry: string, tag: string) =>
+    entry.match(new RegExp(`<${tag}>([^<]*)</${tag}>`))?.[1] ?? '';
+  const decode = (text: string) =>
+    text
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, '&');
+
+  return xml
+    .split('<entry>')
+    .slice(1, COUNT + 1)
+    .map((entry) => ({
+      id: pick(entry, 'yt:videoId'),
+      title: decode(pick(entry, 'title')),
+    }));
+}
+
 export default defineEventHandler(async (event) => {
-  try {
-    let videos: Video[];
-    videos = await fetchVideos();
-    event.node.res.statusCode = 200;
-    event.node.res.setHeader('Content-Type', 'application/json');
-    event.node.res.end(JSON.stringify(videos));
-  } catch (error) {
-    event.node.res.statusCode = 420;
-    event.node.res.setHeader('Content-Type', 'application/json');
-    event.node.res.end(JSON.stringify(error));
+  const { YOUTUBE_API_KEY: key, PLAYLIST_ID: playlist } = process.env;
+  let videos: Video[] = [];
+
+  if (key && playlist) {
+    videos = await fromApi(key, playlist).catch(() => []);
   }
+  if (!videos.length) {
+    videos = await fromFeed().catch(() => []);
+  }
+  if (!videos.length) {
+    throw createError({ statusCode: 502, statusMessage: 'Could not load videos' });
+  }
+
+  setHeader(event, 'Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400');
+  return videos;
 });

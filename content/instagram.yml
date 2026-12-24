@@ -1,0 +1,38 @@
+# {names in braces} come from the stats in utils/site.ts.
+# shape is reel (9:16), or tall (4:5) if the embed says "Watch on Instagram" over a cropped cover.
+
+intro: 'All about tech, travel and lifestyle, followed by over {instagramFollowers} people.'
+
+posts:
+  - path: reel/DhDsL1kCLud
+    shape: reel
+    caption: 'Phone of the Year? 💀'
+    views: 27100000
+  - path: reel/DdHmbxxOh1y
+    shape: tall
+    caption: 'Xiaomi 18 Fold vs iPhone Duo'
+    views: 6400000
+  - path: reel/Dfz2oELRlXu
+    shape: tall
+    caption: 'Coolest Pro Max Phone Ever? Xiaomi 18 Pro Max Unboxing! 🔥'
+    views: 2300000
+  - path: reel/Dbs7pj2IUa4
+    shape: reel
+    caption: 'Gaming on the Fold 8 is peak! 🎮'
+    views: 1100000
+  - path: reel/DbWPQ8BoQif
+    shape: tall
+    caption: 'Fold 8 on the train is peak cinema. 🍿'
+    views: 944000
+  - path: reel/De92bc6zl3w
+    shape: reel
+    caption: "Don't try this at home 💀"
+    views: 770000
+  - path: reel/DdCGDKuoYFH
+    shape: reel
+    caption: 'The Foldable iPhone Duo killer? Xiaomi 18 Fold is absolutely STACKED!'
+    views: 687000
+  - path: reel/DdZdosihwAe
+    shape: reel
+    caption: 'Huawei’s Answer to iPhone Duo: A MacBook Duo 💀'
+    views: 540000

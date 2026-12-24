@@ -47,20 +47,6 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap',
         },
       ],
-      script: [
-        {
-          src: 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js',
-          crossorigin: 'anonymous',
-        },
-        {
-          src: 'https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js',
-          crossorigin: 'anonymous',
-        },
-        {
-          src: 'https://platform.twitter.com/widgets.js',
-          async: true,
-        },
-      ],
     },
   },
 
