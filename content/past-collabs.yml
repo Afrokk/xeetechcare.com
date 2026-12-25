@@ -2,6 +2,40 @@
 # Supports HTML.
 
 collabs:
+  - name: TCL
+    videoId: 5BuybYrRLng
+    videoTitle: "I Saw TCL's SECRET Tech Lab in China!"
+    published: '2026-11-10'
+    views: '1.5M+'
+    type: 'Dedicated Video'
+    description: |
+      We teamed up with TCL in Shenzhen, China for an exclusive look inside their Tech Lab. 
+      We went hands-on with their latest SQD-Mini LED TVs, including a live comparison 
+      against OLED, in a video that has passed 
+      <span class="font-bold">1.5 million</span> views.
+    subDescription: |
+      We also toured TCL CSOT to show our audience what's next in foldables, 
+      smartphones and gaming monitors.
+  - name: Urevo
+    videoId: mPOYWb1nRow
+    videoTitle: 'The Best Tech Setup Upgrade That You NEED!'
+    published: '2026-11-18'
+    views: '350K+'
+    type: 'Dedicated Video'
+    description: |
+      We took a close look at UREVO's CyberPad, a smart under-desk treadmill, covering its 
+      automatic incline, quiet motor and companion app. Timed around Black Friday, the video 
+      has brought in over <span class="font-bold">350,000</span> views.
+  - name: Lymow
+    videoId: W1cr3BWTlSU
+    videoTitle: "The Smartest Robotic Lawn Mower I've Seen - LYMOW One Plus!"
+    published: '2026-01-19'
+    views: '200K+'
+    type: 'Dedicated Video'
+    description: |
+      At CES 2026 in Las Vegas, we went hands-on with the Lymow One Plus, a wire-free 
+      robotic lawn mower built for steep slopes. Our video has 
+      over <span class="font-bold">200,000</span> views.
   - name: Anker
     videoId: d2rfrgxbQMk
     videoTitle: 'Samsung Galaxy S23 Ultra vs iPhone 14 Pro Max vs Pixel 7 Pro - Charging Test'
