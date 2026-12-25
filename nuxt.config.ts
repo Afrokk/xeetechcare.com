@@ -7,7 +7,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/', '/work', '/team'],
+      routes: ['/', '/work', '/team', '/sitemap.xml', '/llms.txt'],
       crawlLinks: true,
     },
   },
