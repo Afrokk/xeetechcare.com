@@ -14,9 +14,6 @@ export default defineNuxtConfig({
   routeRules: {
     '/links': { redirect: { to: '/', statusCode: 301 } },
   },
-  build: {
-    transpile: ['vue-countup-v3'],
-  },
   components: [
     {
       path: '~/components',

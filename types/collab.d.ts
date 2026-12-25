@@ -1,7 +1,8 @@
 export interface Collab {
   name: string;
   videoId: string;
-  date: string;
+  videoTitle: string;
+  published: string;
   views: string;
   type: string;
   description: string;
