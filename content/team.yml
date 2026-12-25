@@ -1,18 +1,29 @@
 # Content for Team Page.
-# Supports HTML.
 
 team:
-  - id: 1
-    name: <span class="font-normal">Zaryab</span> Khan
-    image: /assets/img/a3425311.png
-    socialMediaLinks:
-      insta: https://www.instagram.com/xeetechcare/
-      youtube: https://www.youtube.com/user/xeetechcare
-      email: xeetechcare@delkatalents.com
-      twitter: https://twitter.com/xeetechcare
-      tiktok: https://tiktok.com/xeetechcare0
-  - id: 2
-    name: <span class="font-normal">Afrokk</span> Khan
-    image: /assets/img/a2248218.png
-    socialMediaLinks:
-      email: hi@afrokk.dev
+  - id: zaryab
+    name: Zaryab Khan
+    image: /assets/img/team/zaryab.png
+    links:
+      - label: YouTube
+        icon: youtube
+        url: https://www.youtube.com/xeetechcare
+      - label: Instagram
+        icon: instagram
+        url: https://www.instagram.com/xeetechcare
+      - label: Twitter
+        icon: twitter
+        url: https://twitter.com/xeetechcare
+      - label: TikTok
+        icon: tiktok
+        url: https://www.tiktok.com/@xeetechcare0
+      - label: Email
+        icon: mail
+        url: mailto:xeetechcare@delkatalents.com
+  - id: afrokk
+    name: Afrokk Khan
+    image: /assets/img/team/afrokk.jpg
+    links:
+      - label: Email
+        icon: mail
+        url: mailto:hi@afrokk.dev
