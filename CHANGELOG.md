@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/Afrokk/xeetechcare.com/compare/v2.0.0...v2.0.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **motion:** start hero animations after switching from a scrolled page ([61e5c7e](https://github.com/Afrokk/xeetechcare.com/commit/61e5c7e107cd52b76b4fa230e7856629169d08ba))
+
 ## 2.0.0 (2026-12-26)
 
 
