@@ -26,6 +26,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint . --fix --ext .js,.ts,.vue --ignore-path .gitignore && prettier . --write",
+    "lint:check": "eslint . --ext .js,.ts,.vue --ignore-path .gitignore && prettier . --check",
     "typecheck": "vue-tsc --noEmit"
   },
   "type": "module",
