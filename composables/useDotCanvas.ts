@@ -129,9 +129,10 @@ export function useDotCanvas(paint: (frame: DotFrame) => void) {
       draw(now);
       request = requestAnimationFrame(loop);
     };
-    const visibility = new IntersectionObserver(([entry]) => {
+    // Switching pages can report hidden and visible together, so only the latest entry counts.
+    const visibility = new IntersectionObserver((entries) => {
       cancelAnimationFrame(request);
-      if (entry.isIntersecting) request = requestAnimationFrame(loop);
+      if (entries.at(-1)?.isIntersecting) request = requestAnimationFrame(loop);
     });
     visibility.observe(element);
 

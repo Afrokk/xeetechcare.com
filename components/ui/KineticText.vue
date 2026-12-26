@@ -130,7 +130,7 @@ onMounted(() => {
 
   element.addEventListener('pointermove', move);
   element.addEventListener('pointerleave', leave);
-  const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && wake());
+  const observer = new IntersectionObserver((entries) => entries.at(-1)?.isIntersecting && wake());
   observer.observe(element);
 
   stop = () => {
