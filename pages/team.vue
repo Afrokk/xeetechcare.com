@@ -1,86 +1,131 @@
 <template>
-  <section
-    class="bg-gray max-w-screen-xl mx-auto text-zinc-100 flex flex-col justify-center items-center min-h-screen px-4 sm:px-0 pt-36 sm:pt-20"
-  >
-    <h1
-      class="text-5xl sm:text-5xl md:text-6xl xl:text-7xl/none mb-4 sm:mb-8 xsm:text-4xl mt-8 sm:mt-16 pb-4 text-zinc-200 text-center font-bold tracking-tighter"
-    >
-      The <span class="gradient-text">Team</span>
-    </h1>
-    <div class="flex flex-col items-center">
-      <div
-        v-for="member in data.team"
-        :key="member.id"
-        class="card flex flex-col sm:flex-row rounded-lg items-center align-middle max-w-2xl m-3"
-      >
-        <div class="flex items-center justify-center sm:justify-start px-6 pt-4 w-full sm:w-3/4">
+  <div ref="root" class="wrap pb-section pt-28 md:pt-32">
+    <h1 class="display display-xl" data-split>The <span class="text-accent">team</span></h1>
+
+    <ul class="mt-[clamp(2rem,3.5vw,4rem)] border-b border-line">
+      <li v-for="member in data.team" :id="member.id" :key="member.id" class="member">
+        <div class="portrait" data-portrait>
           <NuxtImg
-            width="500"
-            height="500"
-            format="webp"
-            class="aspect-w-1 aspect-h-1 w-full object-cover rounded-full p-0 xsm:p-12 xsm:pb-0 sm:p-0"
             :src="member.image"
-            alt="Team member image."
+            :alt="member.name"
+            width="480"
+            height="480"
+            format="webp"
+            class="portrait-image"
           />
         </div>
-        <div class="px-6 py-4 w-full flex flex-col sm:items-start">
-          <h2
-            class="text-2xl xsm:text-3xl pb-4 text-zinc-200 font-thin text-center sm:text-left uppercase tracking-tighter sm:text-4xl xl:text-5xl/none"
-            v-html="member.name"
-          ></h2>
-          <div v-if="member.id !== 1" class="space-y-2 pb-12">
-            <SocialMediaLinks
-              :instagram-link="{ show: false }"
-              :email="{ link: member.socialMediaLinks.email, show: true }"
-              :youtube-link="{ show: false }"
-              :twitter-link="{ show: false }"
-              :tiktok-link="{ show: false }"
-            />
-          </div>
-          <div v-else>
-            <SocialMediaLinks />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <h2 class="name display" data-split>{{ member.name }}</h2>
+        <ul class="links" data-links>
+          <li v-for="link in member.links" :key="link.label">
+            <a
+              :href="link.url"
+              :target="link.url.startsWith('http') ? '_blank' : undefined"
+              rel="noopener"
+              :aria-label="`${member.name} on ${link.label}`"
+              class="link inline-flex items-center gap-2 pb-0.5"
+            >
+              <SiteIcon :name="link.icon" /> {{ link.label }}
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
 </template>
 
 <script setup lang="ts">
 import type { TeamData } from '@/types/team';
 import { gsap } from 'gsap';
 
-useHead({
+const data = await fetchData<TeamData>('team');
+
+usePageSeo({
   title: 'The Team | XEETECHCARE',
-  meta: [
-    {
-      name: 'description',
-      content: 'Meet the team behind XEETECHCARE.',
-    },
-  ],
+  description:
+    'Meet Zaryab Khan and Afrokk Khan, the team behind the tech YouTube channel XEETECHCARE.',
+  path: '/team',
+  schema: data.team.map((member) => ({
+    '@type': 'Person',
+    '@id': `${site.url}/team#${member.id}`,
+    name: member.name,
+    image: `${site.url}${member.image}`,
+    worksFor: { '@id': `${site.url}/#organization` },
+    sameAs: member.links.map((link) => link.url).filter((url) => url.startsWith('http')),
+  })),
 });
 
-const data: TeamData = await fetchData<TeamData>('team');
-
-/**
- * @function animateCards()
- * Animates the team member cards on the page.
- */
-function animateCards() {
-  const cards = document.querySelectorAll('.card');
-  gsap.from(cards, {
-    opacity: 0,
-    y: -100,
-    stagger: 0.2,
-    duration: 1,
-    ease: 'power2.out',
+const root = useMotion(({ root: page }) => {
+  gsap.from(gsap.utils.toArray('[data-portrait]', page), {
+    scale: 0,
+    rotation: -25,
+    duration: 1.3,
+    ease: 'expo.out',
+    stagger: 0.12,
+    delay: 0.25,
   });
+  gsap.from(gsap.utils.toArray('[data-links] > li', page), {
+    opacity: 0,
+    y: 16,
+    duration: 0.9,
+    ease: 'expo.out',
+    stagger: 0.06,
+    delay: 0.6,
+  });
+});
+</script>
+
+<style scoped>
+.member {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.25rem clamp(1.25rem, 3.5vw, 3.5rem);
+  border-top: 1px solid theme('colors.line');
+  padding-block: clamp(1.75rem, 2.4vw, 2.5rem);
 }
 
-onMounted(() => {
-  animateGradientText();
-  animateCards();
-});
+.portrait {
+  width: clamp(5.5rem, 12vw, 11rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
 
-defineExpose({ data });
-</script>
+/* Crops the empty margin around the photos. */
+.portrait-image {
+  width: 100%;
+  height: auto;
+  transform: scale(1.11);
+  transition: transform 0.8s theme('transitionTimingFunction.out');
+}
+
+.member:hover .portrait-image {
+  transform: scale(1.2);
+}
+
+.name {
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .links {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .portrait {
+    grid-row: span 2;
+  }
+
+  .name {
+    align-self: end;
+  }
+}
+</style>

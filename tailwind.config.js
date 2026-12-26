@@ -5,29 +5,29 @@ export default {
     'layouts/**/*.vue',
     'pages/**/*.vue',
     'composables/**/*.{js,ts}',
-    'plugins/**/*.{js,ts}',
-    'App.{js,ts,vue}',
-    'app.{js,ts,vue}',
-    'Error.{js,ts,vue}',
-    'error.{js,ts,vue}',
-    'content/**/*.md',
+    'app.vue',
+    'error.vue',
+    'content/**/*.yml',
   ],
   theme: {
     extend: {
       colors: {
-        gray: '#111215',
+        ground: '#111215',
+        panel: '#1a1b1f',
+        line: '#2c2e34',
+        ink: '#f5f0ee',
+        muted: '#a3a4aa',
+        accent: '#f97316',
       },
-      screens: {
-        xsm: '384px',
-      },
-      scale: {
-        102: '1.02',
-      },
-      maxWidth: {
-        xl: '1140px',
+      spacing: {
+        gutter: 'clamp(1.25rem, 4vw, 4rem)',
+        section: 'clamp(5rem, 11vw, 10rem)',
       },
       fontFamily: {
-        inter: ['Inter', 'sans-serif'],
+        sans: ['Archivo', 'Arial', 'sans-serif'],
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.2, 0.7, 0.1, 1)',
       },
     },
   },

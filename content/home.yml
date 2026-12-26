@@ -1,22 +1,8 @@
 # Content for Home Page.
-# Supports HTML.
+# {names in braces} come from the stats in utils/site.ts. {name} gives 1.79M, {name+} gives 1.7M+.
 
-heroSubheading: |
-  Your one-stop for tech news, reviews, and everything in between
+heroSubheading: 'Your one-stop for tech news, reviews, and everything in between.'
 
-youtubeFeedDescripton: Quick, digestible tech videos - watched by over
-  <span class="font-bold text-orange-500">1.7 Million</span>
-  followers worldwide.
+statement: 'Quick, digestible tech videos, watched by {youtubeSubscribers+} followers worldwide.'
 
-instaFeedDescripton: |
-  All about tech, travel and lifestyle on Instagram - 
-  followed by over <span class="font-bold text-orange-500">130,000</span> 
-  people.
-
-twitterFeedDescripton: |
-  A community of over <span class="font-bold text-orange-500">71,000</span> 
-  techies.
-
-tiktokFeedDescripton: |
-  Join <span class="font-bold text-orange-500">23,000+</span> fans for some 
-  TechToks.
+tiktok: 'Join {tiktokFollowers}+ fans for some TechToks.'

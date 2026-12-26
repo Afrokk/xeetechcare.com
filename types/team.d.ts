@@ -1,16 +1,14 @@
-export interface SocialMediaLinks {
-  email: string;
-  insta?: string;
-  youtube?: string;
-  twitter?: string;
-  tiktok?: string;
-}
+import type { IconName } from '@/utils/icons';
 
 export interface TeamMember {
-  id: number;
+  id: string;
   name: string;
   image: string;
-  socialMediaLinks: SocialMediaLinks;
+  links: {
+    label: string;
+    icon: IconName;
+    url: string;
+  }[];
 }
 
 export interface TeamData {
